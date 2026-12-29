@@ -1,7 +1,7 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
-    { "source": "/(.*\\.(js|css|svg|png|txt|html))", "destination": "/public/$1" },
+    { "source": "/api/:path*", "destination": "/api/index.mjs" },
+    { "source": "/:file", "destination": "/public/:file" },
     { "source": "/", "destination": "/public/index.html" }
   ],
   "functions": {
