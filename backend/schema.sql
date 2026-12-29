@@ -1,7 +1,3 @@
-PRAGMA foreign_keys = ON;
-PRAGMA journal_mode = WAL;
-PRAGMA busy_timeout = 5000;
-
 CREATE TABLE IF NOT EXISTS clinic(
   id INTEGER PRIMARY KEY CHECK (id=1), name TEXT NOT NULL, branch TEXT NOT NULL,
   address TEXT NOT NULL DEFAULT '', phone TEXT NOT NULL DEFAULT ''

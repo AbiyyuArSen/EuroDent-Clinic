@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.mjs" },
+    { "source": "/(.*\\.(js|css|svg|png|txt|html))", "destination": "/public/$1" },
+    { "source": "/", "destination": "/public/index.html" }
+  ],
+  "functions": {
+    "api/index.mjs": {
+      "runtime": "nodejs22.x"
+    }
+  }
+}
