@@ -1,8 +1,6 @@
 {
-  "nodeVersion": "20.x",
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index.mjs" },
-    { "source": "/:file", "destination": "/public/:file" },
-    { "source": "/", "destination": "/public/index.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -26,7 +26,9 @@ export function buildServer(url, authToken){
         const f=p==='/'?'index.html':p.slice(1);
         const mime=types[extname(f)];
         ensure(/^[a-z0-9_.-]+$/i.test(f)&&mime,'Tidak ditemukan.','',404);
-        const buf=readFileSync(join(root,'public',f));
+        // try public/ first, fall back to root
+        let buf;
+        try{buf=readFileSync(join(root,'public',f))}catch{buf=readFileSync(join(root,f))}
         res.writeHead(200,{'Content-Type':mime+'; charset=utf-8'});return res.end(buf);
       }
       let body={};
