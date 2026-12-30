@@ -56,13 +56,25 @@ export class Clinic {
 
   async _init(){
     const schema = readFileSync(new URL('schema.sql', import.meta.url), 'utf8');
-    // Split and run each statement separately (libsql doesn't support multi-statement exec)
-    const statements = schema
-      .split(';')
-      .map(s => s.trim())
-      .filter(s => s.length > 0 && !s.startsWith('PRAGMA'));
+    // Split on semicolons that are NOT inside a BEGIN...END block
+    const statements = [];
+    let current = '';
+    let depth = 0;
+    for (const line of schema.split('\n')) {
+      const upper = line.trim().toUpperCase();
+      if (upper === 'BEGIN') depth++;
+      if (upper === 'END;' || upper === 'END') depth--;
+      current += line + '\n';
+      if (line.trim().endsWith(';') && depth === 0) {
+        const stmt = current.trim().slice(0, -1).trim(); // remove trailing semicolon
+        if (stmt.length > 0 && !stmt.startsWith('PRAGMA')) {
+          statements.push(stmt);
+        }
+        current = '';
+      }
+    }
     for (const sql of statements) {
-      await this.conn.execute(sql + ';');
+      await this.conn.execute(sql);
     }
     const existing = await this.one('SELECT id FROM clinic');
     if (!existing) await this.seed();
